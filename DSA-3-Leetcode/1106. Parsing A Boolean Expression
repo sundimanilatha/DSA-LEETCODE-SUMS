@@ -1,0 +1,33 @@
+import java.util.*;
+class Solution {
+    public boolean parseBoolExpr(String expression) {
+        Stack<Character>stack = new Stack<>();
+            for (char c : expression.toCharArray()) {
+                if(c ==')') {
+                    int t = 0, f = 0;
+                    while (stack.peek() !='(') {
+                        char val = stack.pop();
+                        if(val == 't') {
+                            t++;
+                        } else if (val == 'f') {
+                            f++;
+                        }
+                    }
+                    stack.pop();
+                    char op = stack.pop();
+                    char result;
+                    if(op =='!') {
+                        result = (f == 1) ? 't' : 'f';
+                    } else if(op == '&') {
+                        result = (f == 0) ? 't' : 'f';
+                    } else {
+                        result = (t > 0) ? 't' : 'f';
+                    }
+                    stack.push(result);
+                } else if (c != ',') {
+                    stack.push(c);
+                }
+            }
+            return stack.pop() == 't';
+    }
+}
